@@ -1,0 +1,238 @@
+html {
+  background-color: black;
+  font-size: 60px;
+  margin: 0;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+body {
+  position: relative;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: var(--bg-image);
+  background-color: var(--bg-color);
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body.bg-active::before {
+  opacity: 1;
+}
+
+/*This is for the video*/
+
+#bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: auto;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* This reveals the video */
+body.video-active #bg-video {
+  opacity: 1;
+}
+
+/* This will hide the video when not hovering */
+body.video-active::before {
+  opacity: 0;
+}
+
+
+/* THIS IS WHERE THE BUBBLES BEGIN */
+
+.table {
+  box-sizing: border-box;
+  display: table;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+.tablerow {
+  display: table-row;
+}
+
+.bubble {
+  display: table-cell;
+  border-radius: 15%;
+  border-width: 1px;
+  border-color: none;
+  transition: font-size 1s;
+  background-color: transparent;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.bubble:not(.nohover):hover {
+  color: white;
+}
+
+.cowbub {
+  display: table-cell;
+  border-radius: 15%;
+  border-width: 1px;
+  border-color: none;
+  transition: font-size 1s;
+  background-color: transparent;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cowbub:not(.nohover):hover {
+  color: white;
+}
+
+.letter {
+  box-sizing: border-box;
+  transition: font-size 1s;
+  height: 50%;
+  color: white;
+  font-family: bookman-jf-pro, serif;
+  font-style: oblique;
+  font-weight: 400;
+  filter: blur(1px);
+}
+
+.bubble:not(.nohover):hover .letter {
+  font-size: 3rem;
+  align-items: center;
+  justify-content: center;
+  filter: none;
+  transition: .5s ease-in;
+}
+
+.cowbub:not(.nohover):hover .letter {
+  font-size: 3rem;
+  align-items: center;
+  justify-content: center;
+  filter: none;
+  transition: .5s ease-in;
+}
+
+/* Cursor Adjustment for Link */
+
+.triggerCurs {
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* Page Size Adjustors */
+
+@media (max-width: 500px) {
+  .bubble {
+    display: block;
+  }
+  .bubble:not(.nohover):hover .letter {
+    font-size: inherit;
+  }
+}
+
+.size-1 {
+  font-size: 2.5rem;
+}
+
+.size-2 {
+  font-size: 2rem;
+}
+
+.size-3 {
+  font-size: 3rem;
+}
+
+.size-4 {
+  font-size: 4rem;
+}
+
+.size-5 {
+  font-size: 4rem;
+}
+
+#pretzel {
+  font-size: 1rem;
+}
+
+@media (max-width: 1200px) {
+  .size-1 {
+    font-size: 1.25rem;
+  }
+
+  .size-2 {
+    font-size: 1rem;
+  }
+
+  .size-3 {
+    font-size: 1.5rem;
+  }
+
+  .size-4 {
+    font-size: 2rem;
+  }
+
+  .size-5 {
+    font-size: 2.5rem;
+  }
+
+  #pretzel {
+    font-size: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .size-1 {
+    font-size: 2rem;
+  }
+
+  .size-2 {
+    font-size: 1.5rem;
+  }
+
+  .size-3 {
+    font-size: 2.5rem;
+  }
+
+  .size-4 {
+    font-size: 3.5rem;
+  }
+
+  .size-5 {
+    font-size: 4.5rem;
+  }
+
+  #pretzel {
+    font-size: 0.5rem;
+  }
+}
+
+.bubble:hover #pretzel {
+  font-size: 3rem;
+}
+
+.site-content,
+#primary,
+.site-main {
+  position: relative;
+  z-index: 1;
+}

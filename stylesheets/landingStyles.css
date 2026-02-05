@@ -1,0 +1,140 @@
+html {
+    background-color: black;
+}
+
+body {
+    color: white;
+    text-align: center;
+    font-size: 30px;
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+    font-variant: small-caps;
+}
+
+header {
+    margin: 5%;
+}
+
+h2 {
+    font-family: bookman-jf-pro, serif;
+    font-style: oblique;
+    font-weight: 400;
+    font-variant: normal;
+}
+
+h3{
+    font-size: 1em;
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+    font-variant: normal;
+}
+
+a {
+    text-decoration: none;
+}
+
+p {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.75rem;
+    color: white;
+    font-variant: normal;
+}
+
+.hyperlink {
+    color: crimson;
+    font-style: italic;
+    font-size: inherit;
+    font-variant: inherit;
+    font-family: inherit;
+    text-decoration: underline;
+}
+
+.hyperlink:hover {
+    color: yellow
+}
+
+.disclaimer {
+    font-size: 1rem;
+    color: inherit;
+}
+
+.aboutContainer {
+    margin-left: 10%;
+    margin-right: 10%;
+    margin-bottom: 5%;
+    padding: 0;
+}
+
+.landBtn {
+    margin: 10px;
+    padding: 5px;
+    box-sizing: content-box;
+    border: 1px dashed;
+    background-color: black;
+    color: white;
+    opacity: 0;
+    transition: 0.6s ease;
+    font-size: 20px;
+    pointer-events: none;
+    cursor: pointer;
+}
+
+.landBtn:hover {
+    border: 1px solid;
+    background-color: white;
+    color: black;
+}
+
+.landBtn.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.aboutBtn {
+    position: fixed;
+    left: 1em;
+    top: 1em
+}
+
+.blur {
+    filter: blur(4px);
+    transition: 0.6s ease;
+}
+
+.blur:hover {
+    filter: blur(0px);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: var(--bg-image);
+  background-color: var(--bg-color);
+  background-size: var(--bg-size);
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body.bg-active::before {
+  opacity: 1;
+}
+
+.typewriter {
+    visibility: hidden;
+}
+
+.typewriter.active {
+    visibility: visible;
+}
+
+.site-content,
+#primary,
+.site-main {
+  position: relative;
+  z-index: 1;
+}
